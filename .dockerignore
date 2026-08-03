@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.git/
+salida/
+dump_*.json
+README.md
+dudas.md

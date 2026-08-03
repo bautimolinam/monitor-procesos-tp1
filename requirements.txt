@@ -1,0 +1,8 @@
+# Sin dependencias externas.
+#
+# La TUI usa curses, que es parte de la biblioteca estandar de Python en Linux.
+# multiprocessing, signal, os, json: todo stdlib.
+#
+# Decision documentada en el README: no usamos rich para no depender de
+# un paquete externo y porque curses ya resuelve teclado no bloqueante,
+# SIGWINCH y manejo de ventanas.

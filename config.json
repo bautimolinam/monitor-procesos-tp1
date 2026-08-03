@@ -1,0 +1,40 @@
+{
+  "_comentario": "Se recarga en caliente al recibir SIGHUP. Los intervalos estan en segundos.",
+
+  "intervalos": {
+    "resumen": 2.0,
+    "memoria": 3.0,
+    "fds": 5.0,
+    "threads": 2.0,
+    "senales": 10.0,
+    "scheduling": 10.0,
+    "sistema": 2.0
+  },
+
+  "intervalos_minimos": {
+    "resumen": 0.5,
+    "memoria": 1.0,
+    "fds": 2.0,
+    "threads": 0.5,
+    "senales": 5.0,
+    "scheduling": 5.0,
+    "sistema": 1.0
+  },
+
+  "intervalo_maximo": 30.0,
+  "paso_ajuste": 0.5,
+
+  "filtros_default": {
+    "comando": "",
+    "usuario": ""
+  },
+
+  "orden_default": "cpu",
+  "vista_default": "resumen",
+
+  "verbose": false,
+  "max_fds_por_proceso": 12,
+  "max_fds_verbose": 64,
+
+  "directorio_salida": "/app/salida"
+}

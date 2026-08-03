@@ -1,0 +1,46 @@
+services:
+  monitor:
+    build: .
+    container_name: monitor_procesos
+
+    # --- Contenedor interactivo para la TUI ---
+    # stdin_open (docker run -i): mantiene el fd 0 conectado. Sin esto no
+    #   podemos leer teclas.
+    # tty (docker run -t): asigna un pseudo-terminal (/dev/pts/N). Sin esto
+    #   curses no tiene tty y falla al inicializar.
+    #
+    # NOTA IMPORTANTE PARA CORRER:
+    #   `docker compose up` multiplexa la salida y le antepone
+    #   "monitor_procesos | " a cada linea, lo que rompe las secuencias de
+    #   escape de curses. Para usar la TUI hay que correr:
+    #       docker compose run --rm monitor
+    #   Ver README, seccion 7.
+    stdin_open: true
+    tty: true
+
+    # --- Namespace de PIDs ---
+    # Por defecto un contenedor tiene su PROPIO namespace de PIDs: veriamos
+    # 2 o 3 procesos y nada mas. Con pid: host compartimos el namespace del
+    # host (en WSL2, la VM de Linux), asi que /proc muestra todos los procesos.
+    # Precio: nuestro main.py deja de ser el PID 1 del contenedor.
+    pid: "host"
+
+    # SYS_PTRACE permite leer /proc/<pid>/fd y /proc/<pid>/maps de procesos
+    # ajenos. Sin esta capability esos directorios tiran PermissionError y la
+    # vista de File Descriptors muestra "SIN PERMISO" para todo lo de root.
+    cap_add:
+      - SYS_PTRACE
+
+    security_opt:
+      - apparmor:unconfined
+
+    volumes:
+      # Los dumps de SIGUSR1 quedan visibles desde el host.
+      - ./salida:/app/salida
+      # config.json montado para poder editarlo en caliente y mandar SIGHUP.
+      - ./config.json:/app/config.json
+
+    # init: false a proposito. No queremos que Docker inyecte su propio init
+    # (tini): la cosecha de hijos es parte del TP y la hacemos nosotros con
+    # join() en el finally de main().
+    init: false
